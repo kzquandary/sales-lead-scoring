@@ -1,0 +1,86 @@
+/* Theme helpers */
+:root{
+  --soft-start: #f7f9ff;
+  --soft-end: #ffffff;
+}
+
+/* Glassy / Gradient header */
+.nav-glass{
+  background: rgba(255,255,255,.8);
+  backdrop-filter: saturate(1.5) blur(8px);
+  border-bottom: 1px solid rgba(0,0,0,.06);
+}
+.bg-gradient-soft{
+  background: linear-gradient(180deg, var(--soft-start) 0%, var(--soft-end) 100%);
+}
+
+/* Brand square */
+.brand-logo{
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, #0d6efd 0%, #7aa7ff 100%);
+  box-shadow: 0 6px 20px rgba(13,110,253,.35);
+}
+
+/* Icon badges */
+.icon-badge{
+  width: 40px; height: 40px;
+  border-radius: 12px;
+  display: inline-grid; place-items: center;
+  font-weight: 700;
+}
+
+/* Card lift */
+.card-lift{
+  transform: translateZ(0);
+}
+.card-lift:hover{
+  transform: translateY(-2px);
+  transition: transform .2s ease;
+}
+
+/* Dropzone */
+.dropzone{
+  border-radius: 1rem;
+  border: 2px dashed rgba(0,0,0,.1);
+  background: #fff;
+  transition: all .2s ease;
+}
+.dropzone.dragging{
+  border-color: rgba(13,110,253,.5);
+  background: rgba(13,110,253,.03);
+  box-shadow: 0 0 0 4px rgba(13,110,253,.08) inset;
+}
+.icon-xl{ font-size: 40px; }
+
+/* KPI cards */
+.kpi-card .kpi-label{
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  font-size: .75rem;
+  margin-bottom: .25rem;
+}
+.kpi-card .kpi-value{
+  font-size: 2rem;
+  font-weight: 800;
+}
+.kpi-card .kpi-bar{
+  height: 6px;
+  border-radius: 999px;
+  margin-top: .75rem;
+}
+
+/* Table modern */
+.table-modern tr > *{
+  vertical-align: middle;
+}
+.status-dot{
+  display:inline-block;
+  width:8px;height:8px;border-radius:50%;
+  margin-right:.35rem; transform: translateY(-1px);
+}
+.dot-danger{ background:#dc3545; }
+.dot-warning{ background:#ffc107; }
+.dot-secondary{ background:#6c757d; }
+
+/* Small utilities */
+.border-dashed{ border-style: dashed !important; }

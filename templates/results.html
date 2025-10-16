@@ -1,0 +1,150 @@
+{% extends "base.html" %}
+{% block title %}Hasil Skoring · Lead Scoring{% endblock %}
+
+{% block content %}
+<!-- KPI CARDS -->
+<div class="row g-3">
+  <div class="col-md-3">
+    <div class="card kpi-card border-0 shadow-lg rounded-4">
+      <div class="card-body">
+        <div class="kpi-label text-secondary">HOT</div>
+        <div class="kpi-value text-danger-emphasis">{{ kpi.hot }}</div>
+        <div class="kpi-bar bg-danger-subtle"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card border-0 shadow-lg rounded-4">
+      <div class="card-body">
+        <div class="kpi-label text-secondary">WARM</div>
+        <div class="kpi-value text-warning-emphasis">{{ kpi.warm }}</div>
+        <div class="kpi-bar bg-warning-subtle"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card border-0 shadow-lg rounded-4">
+      <div class="card-body">
+        <div class="kpi-label text-secondary">COLD</div>
+        <div class="kpi-value text-secondary">{{ kpi.cold }}</div>
+        <div class="kpi-bar bg-secondary-subtle"></div>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card kpi-card border-0 shadow-lg rounded-4">
+      <div class="card-body">
+        <div class="kpi-label text-secondary">AVG SCORE</div>
+        <div class="kpi-value text-primary">{{ "%.2f"|format(kpi.avg_score) }}</div>
+        <div class="kpi-bar bg-primary-subtle"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHART + ACTIONS -->
+<div class="card border-0 shadow-lg rounded-4 mt-4">
+  <div class="card-body p-4">
+    <div class="d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+      <h5 class="mb-0 fw-bold">Distribusi Skor</h5>
+      <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary btn-sm rounded-pill" href="{{ url_for('download') }}">Download CSV Hasil</a>
+        <a class="btn btn-light btn-sm rounded-pill" href="{{ url_for('index') }}">Upload Lagi</a>
+      </div>
+    </div>
+    <canvas id="scoreChart" height="110"></canvas>
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="card border-0 shadow-lg rounded-4 mt-4">
+  <div class="card-body p-0">
+    <div class="table-responsive">
+      <table class="table table-hover align-middle mb-0 table-modern">
+        <thead class="table-light">
+          <tr>
+            <th class="px-4">Lead ID</th>
+            <th>Open</th>
+            <th>Click</th>
+            <th>Visits 7d</th>
+            <th>Pricing</th>
+            <th>Demo</th>
+            <th>Last Days</th>
+            <th>Score</th>
+            <th class="pe-4">Label</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in table %}
+          <tr>
+            <td class="px-4 fw-semibold">{{ r.lead_id }}</td>
+            <td>{{ "%.2f"|format(r.email_open_rate|float) }}</td>
+            <td>{{ "%.2f"|format(r.email_click_rate|float) }}</td>
+            <td>{{ r.visits_7d }}</td>
+            <td>
+              {% if r.visited_pricing|int == 1 %}
+                <span class="badge rounded-pill bg-primary-subtle text-primary-emphasis">Yes</span>
+              {% else %}
+                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">No</span>
+              {% endif %}
+            </td>
+            <td>
+              {% if r.requested_demo|int == 1 %}
+                <span class="badge rounded-pill bg-success-subtle text-success-emphasis">Yes</span>
+              {% else %}
+                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">No</span>
+              {% endif %}
+            </td>
+            <td>{{ r.last_interaction_days }}</td>
+            <td class="fw-bold">{{ "%.2f"|format(r.score|float) }}</td>
+            <td class="pe-4">
+              {% if r.label == "Hot" %}
+                <span class="status-dot dot-danger"></span>
+                <span class="badge rounded-pill bg-danger-subtle text-danger-emphasis">Hot</span>
+              {% elif r.label == "Warm" %}
+                <span class="status-dot dot-warning"></span>
+                <span class="badge rounded-pill bg-warning-subtle text-warning-emphasis">Warm</span>
+              {% else %}
+                <span class="status-dot dot-secondary"></span>
+                <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">Cold</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block body_extra %}
+<script>
+  // Chart style
+  const ctx = document.getElementById('scoreChart');
+  new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: {{ chart_labels | tojson }},
+      datasets: [{
+        label: 'Jumlah Leads',
+        data: {{ chart_values | tojson }},
+        borderWidth: 0,
+        borderRadius: 8,
+        backgroundColor: 'rgba(13,110,253,.15)'
+      }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: { display: false },
+        tooltip: { enabled: true, backgroundColor: '#111827', titleColor: '#fff', bodyColor: '#fff', padding: 10, cornerRadius: 8 }
+      },
+      scales: {
+        x: { grid: { display: false } },
+        y: { beginAtZero: true, grid: { color: 'rgba(0,0,0,.06)' } }
+      }
+    }
+  });
+</script>
+{% endblock %}

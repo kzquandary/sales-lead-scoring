@@ -1,0 +1,4 @@
+lead_id,email_open_rate,email_click_rate,visits_7d,visited_pricing,requested_demo,last_interaction_days
+A001,0.55,0.12,5,1,0,3
+A002,0.10,0.02,1,0,0,14
+A003,0.80,0.30,8,1,1,1
